@@ -1,0 +1,38 @@
+//!
+gajt3d:OpenQueryIT("\[
+<WijtInput>
+<Task>
+  <TaskName>RunSQL</TaskName>
+  <Site>F24</Site>
+  <DBSource>XEUS</DBSource>
+  <SQL><![CDATA[
+Select F_FUZION_WORKORDERS.DESCRIPTION,
+  F_FUZION_WORKORDERS.LASTUPDATEDON,
+  F_FUZION_WORKORDERS.WORKORDERID,
+  F_FUZION_WORKORDERS.CREATEDON,
+  F_FUZION_WORKORDERS.TOOLNAME
+From F_FUZION_WORKORDERS
+Where F_FUZION_WORKORDERS.LASTUPDATEDON >= SYSDATE - 120 And
+  F_FUZION_WORKORDERS.TOOLNAME = 'GTA804_PC1'
+Order By F_FUZION_WORKORDERS.CREATEDON
+]]></SQL>
+  <ExtractXML>1</ExtractXML>
+  <LaunchGraphIT>0</LaunchGraphIT>
+  <PivotOrderColumn></PivotOrderColumn>
+  <Run>1</Run>
+  <Technology>1276</Technology>
+  <ToolStyle>SQL</ToolStyle>
+  <ListInputs>
+    <Input>
+      <TYPE><![CDATA[EQUAL_STRING]]></TYPE>
+      <START><![CDATA[294]]></START>
+      <LENGTH><![CDATA[14]]></LENGTH>
+      <LABEL><![CDATA[TOOLNAME]]></LABEL>
+      <REQUIRED><![CDATA[0]]></REQUIRED>
+      <DEFAULT><![CDATA[GTA804_PC1]]></DEFAULT>
+      <PICKLIST><![CDATA[]]></PICKLIST>
+      <PREFETCH><![CDATA[]]></PREFETCH>    </Input>
+  </ListInputs>
+</Task>
+</WijtInput>
+]\")

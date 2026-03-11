@@ -1,0 +1,31 @@
+//!
+NamesDefaultToHere(1);
+script = gajt3d:openwijtscript("\[
+<WijtInput>
+  <Task>
+    <TaskName>WIJT</TaskName>
+    <AdditionalQueries></AdditionalQueries>
+    <ExtractXML>1</ExtractXML>
+    <LaunchGraphIT>1</LaunchGraphIT>
+    <Site>F24</Site>
+    <SPCQuery>
+      <Query>
+        <TaskName>SPCChartMonitorSetByDateRange</TaskName>
+        <Daterange>120</Daterange>
+        <Entity>GTA804_PC1</Entity>
+        <ExcludeInvalid>1</ExcludeInvalid>
+        <ExcludeNonstandard>1</ExcludeNonstandard>
+        <ExcludePre>1</ExcludePre>
+        <JoinLot>0</JoinLot>
+        <MonitorSets>/MONITOR_SET_NAME=GTACU.ETCHRATE_PST.76.MON /TEST_NAME=6GTACAERPS</MonitorSets>
+        <MonitorType>TOOL</MonitorType>
+        <PrimaryEntity>1</PrimaryEntity>
+        <TechnologyFilter>DERIVATIVE</TechnologyFilter>
+      </Query>
+    </SPCQuery>
+    <Technology>1276</Technology>
+    <ToolStyle>SPC</ToolStyle>
+    <WriteJSL>FILE</WriteJSL>
+  </Task>
+</WijtInput>
+]\");
