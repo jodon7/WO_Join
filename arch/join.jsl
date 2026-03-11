@@ -1,0 +1,25 @@
+// Assumes dtA has :PROCESS_DATE
+// Assumes dtB has :CREATEDON and :LASTUPDATEDON
+// Result: each row in dtA gains columns from dtB where CREATEDON <= PROCESS_DATE <= LASTUPDATEDON
+
+dtA = Current Data Table(); // or open("path/to/TableA.jmp");
+dtB = Open();               // or use a handle to your already-open Table B
+
+// Optional: ensure types are Date/Time
+// dtA:PROCESS_DATE << Data Type( Numeric ); dtA:PROCESS_DATE << Modeling Type( Continuous );
+// dtB:CREATEDON << Data Type( Numeric ); dtB:CREATEDON << Modeling Type( Continuous );
+// dtB:LASTUPDATEDON   << Data Type( Numeric ); dtB:LASTUPDATEDON   << Modeling Type( Continuous );
+
+dtJoined = Join(
+    Primary Table( dtA ),
+    Secondary Table( dtB ),
+    // Theta join (inequality) expressed in "By Matching" specification:
+    By Matching(
+        Expr( :PROCESS_DATE >= dtB:CREATEDON ),
+        Expr( :PROCESS_DATE <= dtB:LASTUPDATEDON )
+    ),
+    Include Nonmatches from Primary,   // Left join
+    Match Flag( 0 ),
+    Preserve Sort Order( 1 ),
+    Output Table( "A_Joined_With_Intervals" )
+);
